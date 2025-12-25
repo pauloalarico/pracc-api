@@ -3,6 +3,7 @@ package com.alarico.enterprise.task_flow.domain.model;
 import com.alarico.enterprise.task_flow.domain.enums.TaskPriority;
 import com.alarico.enterprise.task_flow.domain.enums.TaskStatus;
 import com.alarico.enterprise.task_flow.dto.request.RegisterNewTaskDTO;
+import com.alarico.enterprise.task_flow.dto.request.UpdateTaskDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -48,5 +49,23 @@ public class Task {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = null;
         this.completedAt = null;
+    }
+
+    public void update(UpdateTaskDTO dto) {
+        if(dto.title() != null) {
+            this.title = dto.title();
+        }
+        
+        if(dto.description() != null) {
+            this.description = dto.description();
+        }
+
+        if(dto.dueDate() != null) {
+            this.dueDate = dto.dueDate();
+        }
+
+        if(dto.priority() != null) {
+            this.priority = dto.priority();
+        }
     }
 }
