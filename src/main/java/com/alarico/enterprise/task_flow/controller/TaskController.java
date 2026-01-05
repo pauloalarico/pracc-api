@@ -28,7 +28,8 @@ public class TaskController {
     }
 
     @PutMapping
-    public ResponseEntity<> update (UpdateTaskDTO dto) {
+    public ResponseEntity<TaskAllDataDTO> update (UpdateTaskDTO dto) {
         var task = taskService.updateTask(dto);
+        return ResponseEntity.ok(new TaskAllDataDTO(task));
     }
 }
